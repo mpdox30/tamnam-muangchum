@@ -1,0 +1,38 @@
+{
+  "id": "./",
+  "name": "สถานการณ์น้ำ · เครือข่ายชุมชนบ้านม่วงชุม",
+  "short_name": "ม่วงชุม",
+  "description": "ระดับน้ำอ่างเก็บน้ำม่วงชุม แผนที่ ผังน้ำ และองค์ความรู้ ต.ครึ่ง อ.เชียงของ จ.เชียงราย",
+  "lang": "th",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf4fa",
+  "theme_color": "#0a6a7c",
+  "categories": [
+    "utilities",
+    "weather",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
