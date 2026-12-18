@@ -144,11 +144,12 @@ const T={
  fm:{th:'แปลงเกษตรแปลงรวม บ้านม่วงชุม',en:'Muang Chum collective farm'},
 };
 const LY=[
+ {id:'key',on:1,th:'จุดสำคัญ (พิพิธภัณฑ์ · แปลงรวม · โทรมาตร)',en:'Key places (museum · collective farm · telemetry)',sw:'<i style="display:inline-flex;gap:1px;width:auto;height:auto;background:none"><b style="width:6px;height:6px;border-radius:50%;background:#7c3aed"></b><b style="width:6px;height:6px;border-radius:50%;background:#16a34a"></b><b style="width:6px;height:6px;border-radius:50%;background:#0369a1"></b></i>'},
  {id:'res',on:1,th:'อ่างเก็บน้ำ',en:'Reservoirs',sw:'<i style="width:18px;height:11px;background:#38bdf8;border:1.5px solid #0369a1;border-radius:3px"></i>'},
  {id:'str',on:1,th:'ลำห้วย / แม่น้ำอิง',en:'Streams / Ing River',sw:'<i style="width:20px;height:3px;background:#3b9fd9;border-radius:2px"></i>'},
- {id:'pipe',on:1,th:'ท่อส่งน้ำ',en:'Water pipelines',sw:'<i style="width:20px;height:0;border-top:3px dashed #1d4ed8"></i>'},
- {id:'weir',on:1,th:'ฝาย (2563 / แผน 2570)',en:'Weirs (2020 / plan 2027)',sw:'<i style="width:11px;height:11px;background:#f59e0b;transform:rotate(45deg);border:1.5px solid #fff;box-shadow:0 0 0 1px #b45309"></i>'},
- {id:'scg',on:1,th:'โซลาร์ / ถังกรอง / ขุดลอก',en:'Solar / filters / dredging',sw:'<i style="width:11px;height:11px;border-radius:50%;background:#10b981;border:1.5px solid #fff;box-shadow:0 0 0 1px #047857"></i>'},
+ {id:'pipe',on:0,th:'ท่อส่งน้ำ',en:'Water pipelines',sw:'<i style="width:20px;height:0;border-top:3px dashed #1d4ed8"></i>'},
+ {id:'weir',on:0,th:'ฝาย (2563 / แผน 2570)',en:'Weirs (2020 / plan 2027)',sw:'<i style="width:11px;height:11px;background:#f59e0b;transform:rotate(45deg);border:1.5px solid #fff;box-shadow:0 0 0 1px #b45309"></i>'},
+ {id:'scg',on:0,th:'โซลาร์ / ถังกรอง / ขุดลอก',en:'Solar / filters / dredging',sw:'<i style="width:11px;height:11px;border-radius:50%;background:#10b981;border:1.5px solid #fff;box-shadow:0 0 0 1px #047857"></i>'},
  {id:'fac',on:0,th:'จุดประปา / น้ำดื่ม RO',en:'Water supply / RO points',sw:'<i style="width:10px;height:10px;background:#8b5cf6;border:1.5px solid #fff;box-shadow:0 0 0 1px #5b21b6"></i>'},
  {id:'well',on:0,th:'บ่อบาดาล',en:'Groundwater wells',sw:'<i style="width:9px;height:9px;border-radius:50%;background:#64748b;border:1.5px solid #fff;box-shadow:0 0 0 1px #334155"></i>'},
  {id:'vil',on:1,th:'ชื่อหมู่บ้าน',en:'Village names',sw:'<i style="font:700 11px sans-serif;color:#334155">ก</i>'},
@@ -200,11 +201,11 @@ map.on('load',()=>{
  P.filter(f=>f.properties.legend==='หมู่บ้าน').forEach(f=>{const m=f.properties.village;const v=VIL[m]||[m,m];const e=lab(f.geometry.coordinates,'','vil','vil','right');e.dataset.th=`${v[0]} ${m}`;e.dataset.en=`${v[1]} (M.${m.replace('ม.','')})`});
  // key places
  const vs=G.visit.features;const muF=vs.find(f=>f.properties.seq===1),fmF=vs.find(f=>f.properties.seq===8);
- const pin=(ll,cls,svg,pop)=>{const el=document.createElement('div');el.className='pin '+cls;el.innerHTML=svg;const m=new maplibregl.Marker({element:el}).setLngLat(ll).addTo(map);el.onclick=e=>{e.stopPropagation();new maplibregl.Popup({offset:18}).setLngLat(ll).setHTML(pop()).addTo(map)};return m};
+ const pin=(ll,cls,svg,pop)=>{const el=document.createElement('div');el.className='pin '+cls;el.innerHTML=svg;const m=new maplibregl.Marker({element:el}).setLngLat(ll).addTo(map);mk.push({m,grp:'key',el});el.onclick=e=>{e.stopPropagation();new maplibregl.Popup({offset:18}).setLngLat(ll).setHTML(pop()).addTo(map)};return m};
  const ic={mu:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 10l9-6 9 6M5 10v9M19 10v9M9 10v9M15 10v9M3 21h18"/></svg>',fm:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21V10M12 10c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>'};
  pin(muF.geometry.coordinates,'mu',ic.mu,()=>`<b>${L(T.mu)}</b><small>${L({th:'พิพิธภัณฑ์ธรรมชาติฯ แห่งที่ 14 (พ.ศ. 2560)',en:'The 14th natural museum (2017)'})}</small>`);
  pin(fmF.geometry.coordinates,'fm',ic.fm,()=>`<b>${L(T.fm)}</b><small>${L({th:'เกษตรทฤษฎีใหม่ + ระบบน้ำอัจฉริยะ (โครงการแม่โขง-ล้านช้าง)',en:'New-theory farm with smart irrigation (Lancang-Mekong project)'})}</small>`);
- const te=document.createElement('div');te.className='pin tele';te.innerHTML='<i></i>';new maplibregl.Marker({element:te}).setLngLat(R).addTo(map);
+ const te=document.createElement('div');te.className='pin tele';te.innerHTML='<i></i>';mk.push({m:new maplibregl.Marker({element:te}).setLngLat(R).addTo(map),grp:'key',el:te});
  te.onclick=e=>{e.stopPropagation();new maplibregl.Popup({offset:16}).setLngLat(R).setHTML(resPop()).addTo(map)};
  // diamond icon
  const c=document.createElement('canvas');c.width=c.height=26;const x=c.getContext('2d');x.translate(13,13);x.rotate(Math.PI/4);x.fillStyle='#fff';x.fillRect(-8,-8,16,16);x.fillStyle='#f59e0b';x.fillRect(-6,-6,12,12);
@@ -224,7 +225,7 @@ function resPop(){const t=L(T.resT);if(!LIVE)return `<b>${t}</b>`;const f=(v,d=0
 function applyLayers(){const on=id=>LY.find(l=>l.id===id).on;
  const set=(ids,v)=>ids.forEach(i=>map.getLayer(i)&&map.setLayoutProperty(i,'visibility',v?'visible':'none'));
  set(['res-f','res-l','res-p'],on('res'));set(['str-ingp','str-ingl','str-s'],on('str'));set(['pipe','pipe-h'],on('pipe'));set(['weir'],on('weir'));set(['scg'],on('scg'));set(['fac'],on('fac'));set(['well'],on('well'));set(['road'],on('road'));
- mk.forEach(o=>{o.el.style.display=(o.grp==='vil'?on('vil'):o.grp==='res'?on('res'):1)?'':'none'});}
+ mk.forEach(o=>{o.el.style.display=(LY.some(l=>l.id===o.grp)?on(o.grp):1)?'':'none'});}
 let BM='sat';
 function render(){
  document.documentElement.lang=LANG;
